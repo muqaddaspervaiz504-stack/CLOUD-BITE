@@ -29,6 +29,7 @@
             <a href="#menu">Menu</a>
             <a href="#plans">Meal Plans</a>
             <a href="#orders">My Orders</a>
+            <a href="#profile">My Profile</a>
             <a href="#about">About Us</a>
             <a href="#contact">Contact</a>
             <a href="login.html" onclick="sessionStorage.removeItem('cloudBiteLoggedIn')">Logout</a>
@@ -204,6 +205,8 @@
 
         <div class="plans-container">
 
+            <!-- WEEKLY PLAN -->
+
             <div class="plan-card">
 
                 <h3>Weekly Plan</h3>
@@ -219,10 +222,17 @@
                     <li>Home Delivery</li>
                 </ul>
 
-                <a href="#contact" class="plan-btn">Choose Plan</a>
+                <button
+                    type="button"
+                    class="plan-btn"
+                    onclick="selectPlan('Weekly Plan', 3500)">
+                    Choose Plan
+                </button>
 
             </div>
 
+
+            <!-- MONTHLY PLAN -->
 
             <div class="plan-card featured">
 
@@ -241,7 +251,12 @@
                     <li>Home Delivery</li>
                 </ul>
 
-                <a href="#contact" class="plan-btn">Choose Plan</a>
+                <button
+                    type="button"
+                    class="plan-btn"
+                    onclick="selectPlan('Monthly Plan', 12000)">
+                    Choose Plan
+                </button>
 
             </div>
 
@@ -370,6 +385,53 @@
                 <p>Your placed orders will appear here.</p>
                 <a href="#menu" class="btn">Order Now</a>
             </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER PROFILE -->
+
+    <section id="profile" class="profile-section">
+
+        <div class="section-heading">
+            <p>YOUR ACCOUNT</p>
+            <h2>My Profile</h2>
+            <span>Manage your personal information.</span>
+        </div>
+
+        <div class="profile-container">
+
+            <form id="profileForm">
+
+                <label for="profileName">Full Name</label>
+                <input
+                    type="text"
+                    id="profileName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="profilePhone">Phone Number</label>
+                <input
+                    type="tel"
+                    id="profilePhone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+                <label for="profileAddress">Delivery Address</label>
+                <textarea
+                    id="profileAddress"
+                    placeholder="Enter your address"
+                    rows="4"
+                    required
+                ></textarea>
+
+                <button type="submit">Update Profile</button>
+
+            </form>
 
         </div>
 

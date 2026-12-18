@@ -243,3 +243,79 @@ document.addEventListener("DOMContentLoaded", function() {
     displayOrders();
 
 });
+
+/* ============================= */
+/* CUSTOMER PROFILE FUNCTIONALITY */
+/* ============================= */
+
+// Load saved profile
+function loadProfile() {
+
+    const savedProfile = JSON.parse(
+        localStorage.getItem("cloudBiteProfile")
+    );
+
+    if (savedProfile) {
+
+        document.getElementById("profileName").value =
+            savedProfile.name;
+
+        document.getElementById("profilePhone").value =
+            savedProfile.phone;
+
+        document.getElementById("profileAddress").value =
+            savedProfile.address;
+    }
+}
+
+
+// Update customer profile
+const profileForm = document.getElementById("profileForm");
+
+if (profileForm) {
+
+    loadProfile();
+
+    profileForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const profile = {
+            name: document.getElementById("profileName").value,
+            phone: document.getElementById("profilePhone").value,
+            address: document.getElementById("profileAddress").value
+        };
+
+        localStorage.setItem(
+            "cloudBiteProfile",
+            JSON.stringify(profile)
+        );
+
+        alert("Your profile has been updated successfully!");
+
+    });
+
+}
+
+/* ============================= */
+/* MEAL PLAN SELECTION */
+/* ============================= */
+
+function selectPlan(planName, planPrice) {
+
+    const selectedPlan = {
+        name: planName,
+        price: planPrice,
+        date: new Date().toLocaleDateString()
+    };
+
+    localStorage.setItem(
+        "cloudBiteMealPlan",
+        JSON.stringify(selectedPlan)
+    );
+
+    alert(
+        planName + " selected successfully!\nPrice: Rs. " + planPrice
+    );
+
+}
