@@ -11,10 +11,12 @@ private:
     string phone;
     string address;
     string password;
+    int orderID = 1001;
 
     vector<string> cartItems;
     vector<int> cartQuantities;
     vector<int> cartPrices;
+    
 
 public:
 
@@ -98,148 +100,221 @@ public:
     }
 
     // Food Menu
-    void viewMenu() {
-        int choice;
+    
+void viewMenu() {
+    int choice;
 
+    while (true) {
         cout << "\n===== CLOUD BITE MENU =====" << endl;
         cout << "1. Burgers" << endl;
         cout << "2. Pizza" << endl;
         cout << "3. Biryani" << endl;
         cout << "4. Rice Bowls" << endl;
+        cout << "5. Back to Main Menu" << endl;
 
         cout << "\nSelect Category: ";
         cin >> choice;
-        cin.ignore();
+
+        if (choice == 5) {
+            cout << "\nReturning to Main Menu..." << endl;
+            break;
+        }
+
+        int itemChoice, quantity;
+        int price = 0;
+        string itemName;
 
         if (choice == 1) {
-            int burgerChoice, quantity;
-            int price = 0;
-            string burgerName;
-
             cout << "\n===== BURGERS =====" << endl;
             cout << "1. Zinger Burger - Rs. 450" << endl;
             cout << "2. Chicken Burger - Rs. 350" << endl;
             cout << "3. Beef Burger - Rs. 500" << endl;
 
-            cout << "\nSelect Burger: ";
-            cin >> burgerChoice;
+            cout << "Select Burger: ";
+            cin >> itemChoice;
 
-            if (burgerChoice == 1) {
-                burgerName = "Zinger Burger";
+            if (itemChoice == 1) {
+                itemName = "Zinger Burger";
                 price = 450;
             }
-            else if (burgerChoice == 2) {
-                burgerName = "Chicken Burger";
+            else if (itemChoice == 2) {
+                itemName = "Chicken Burger";
                 price = 350;
             }
-            else if (burgerChoice == 3) {
-                burgerName = "Beef Burger";
+            else if (itemChoice == 3) {
+                itemName = "Beef Burger";
                 price = 500;
             }
-            else {
-                cout << "Invalid Burger Choice!" << endl;
-                return;
-            }
-
-            cout << "Enter Quantity: ";
-            cin >> quantity;
-            cin.ignore();
-
-            if (quantity <= 0) {
-                cout << "Invalid Quantity!" << endl;
-                return;
-            }
-
-            int total = price * quantity;
-
-            // Save item in Cart
-            cartItems.push_back(burgerName);
-            cartQuantities.push_back(quantity);
-            cartPrices.push_back(price);
-            
-            cout << "\n===== ORDER DETAILS =====" << endl;
-            cout << "Burger: " << burgerName << endl;
-            cout << "Price: Rs. " << price << endl;
-            cout << "Quantity: " << quantity << endl;
-            cout << "Total Bill: Rs. " << total << endl;
         }
+
         else if (choice == 2) {
-            cout << "\nPizza - Coming Soon!" << endl;
-        }
-        else if (choice == 3) {
-            cout << "\nBiryani - Coming Soon!" << endl;
-        }
-        else if (choice == 4) {
-            cout << "\nRice Bowls - Coming Soon!" << endl;
-        }
-        else {
-            cout << "\nInvalid Category!" << endl;
-        }
-    }
+            cout << "\n===== PIZZA MENU =====" << endl;
+            cout << "1. Chicken Tikka Pizza - Rs. 900" << endl;
+            cout << "2. Fajita Pizza - Rs. 1000" << endl;
+            cout << "3. Malai Boti Pizza - Rs. 1100" << endl;
 
-   // View Cart
+            cout << "Select Pizza: ";
+            cin >> itemChoice;
+
+            if (itemChoice == 1) {
+                itemName = "Chicken Tikka Pizza";
+                price = 900;
+            }
+            else if (itemChoice == 2) {
+                itemName = "Fajita Pizza";
+                price = 1000;
+            }
+            else if (itemChoice == 3) {
+                itemName = "Malai Boti Pizza";
+                price = 1100;
+            }
+        }
+
+        else if (choice == 3) {
+            cout << "\n===== BIRYANI MENU =====" << endl;
+            cout << "1. Chicken Biryani - Rs. 350" << endl;
+            cout << "2. Beef Biryani - Rs. 450" << endl;
+            cout << "3. Special Biryani - Rs. 500" << endl;
+
+            cout << "Select Biryani: ";
+            cin >> itemChoice;
+
+            if (itemChoice == 1) {
+                itemName = "Chicken Biryani";
+                price = 350;
+            }
+            else if (itemChoice == 2) {
+                itemName = "Beef Biryani";
+                price = 450;
+            }
+            else if (itemChoice == 3) {
+                itemName = "Special Biryani";
+                price = 500;
+            }
+        }
+
+        else if (choice == 4) {
+            cout << "\n===== RICE BOWLS =====" << endl;
+            cout << "1. Chicken Rice Bowl - Rs. 400" << endl;
+            cout << "2. Beef Rice Bowl - Rs. 500" << endl;
+            cout << "3. Special Rice Bowl - Rs. 600" << endl;
+
+            cout << "Select Rice Bowl: ";
+            cin >> itemChoice;
+
+            if (itemChoice == 1) {
+                itemName = "Chicken Rice Bowl";
+                price = 400;
+            }
+            else if (itemChoice == 2) {
+                itemName = "Beef Rice Bowl";
+                price = 500;
+            }
+            else if (itemChoice == 3) {
+                itemName = "Special Rice Bowl";
+                price = 600;
+            }
+        }
+
+        else {
+            cout << "Invalid Category!" << endl;
+            continue;
+        }
+
+        if (price == 0) {
+            cout << "Invalid Item Choice!" << endl;
+            continue;
+        }
+
+        cout << "Enter Quantity: ";
+        cin >> quantity;
+
+        if (quantity <= 0) {
+            cout << "Invalid Quantity!" << endl;
+            continue;
+        }
+
+        int total = price * quantity;
+
+        cartItems.push_back(itemName);
+        cartQuantities.push_back(quantity);
+        cartPrices.push_back(price);
+
+        cout << "\n===== ORDER DETAILS =====" << endl;
+        cout << "Item: " << itemName << endl;
+        cout << "Price: Rs. " << price << endl;
+        cout << "Quantity: " << quantity << endl;
+        cout << "Total Bill: Rs. " << total << endl;
+        cout << "Item added to cart successfully!" << endl;
+    }
+}
+
+    // View Cart
     void viewCart() {
-         cout << "\n===== YOUR CART =====" << endl;
+        cout << "\n===== YOUR CART =====" << endl;
 
         if (cartItems.empty()) {
-          cout << "Your cart is empty!" << endl;
+            cout << "Your cart is empty!" << endl;
+        }
+        else {
+            int grandTotal = 0;
+
+            for (int i = 0; i < cartItems.size(); i++) {
+                int itemTotal = cartPrices[i] * cartQuantities[i];
+
+                cout << "\nItem: " << cartItems[i] << endl;
+                cout << "Price: Rs. " << cartPrices[i] << endl;
+                cout << "Quantity: " << cartQuantities[i] << endl;
+                cout << "Total: Rs. " << itemTotal << endl;
+
+                grandTotal += itemTotal;
+            }
+
+            cout << "\n----------------------" << endl;
+            cout << "Grand Total: Rs. " << grandTotal << endl;
+        }
     }
-    else {
-        int grandTotal = 0;
 
-        for (int i = 0; i < cartItems.size(); i++) {
-            int itemTotal = cartPrices[i] * cartQuantities[i];
-
-            cout << "\nItem: " << cartItems[i] << endl;
-            cout << "Price: Rs. " << cartPrices[i] << endl;
-            cout << "Quantity: " << cartQuantities[i] << endl;
-            cout << "Total: Rs. " << itemTotal << endl;
-
-            grandTotal += itemTotal;
+    // Remove Item from Cart
+    void removeItem() {
+        if (cartItems.empty()) {
+            cout << "\nYour cart is empty!" << endl;
+            return;
         }
 
-        cout << "\n----------------------" << endl;
-        cout << "Grand Total: Rs. " << grandTotal << endl;
-    }
-}
-// Remove Item from Cart
-void removeItem() {
-    if (cartItems.empty()) {
-        cout << "\nYour cart is empty!" << endl;
-        return;
-    }
+        cout << "\n===== REMOVE ITEM =====" << endl;
 
-    cout << "\n===== REMOVE ITEM =====" << endl;
+        for (int i = 0; i < cartItems.size(); i++) {
+            cout << i + 1 << ". " << cartItems[i] << endl;
+        }
 
-    for (int i = 0; i < cartItems.size(); i++) {
-        cout << i + 1 << ". " << cartItems[i] << endl;
-    }
+        int choice;
+        cout << "\nEnter item number to remove: ";
+        cin >> choice;
 
-    int choice;
-    cout << "\nEnter item number to remove: ";
-    cin >> choice;
+        if (choice < 1 || choice > cartItems.size()) {
+            cout << "Invalid item number!" << endl;
+            return;
+        }
 
-    if (choice < 1 || choice > cartItems.size()) {
-        cout << "Invalid item number!" << endl;
-        return;
+        cartItems.erase(cartItems.begin() + choice - 1);
+        cartQuantities.erase(cartQuantities.begin() + choice - 1);
+        cartPrices.erase(cartPrices.begin() + choice - 1);
+
+        cout << "Item removed successfully!" << endl;
     }
 
-    cartItems.erase(cartItems.begin() + choice - 1);
-    cartQuantities.erase(cartQuantities.begin() + choice - 1);
-    cartPrices.erase(cartPrices.begin() + choice - 1);
-
-    cout << "Item removed successfully!" << endl;
-}
     // Clear Entire Cart
     void clearCart() {
-       cartItems.clear();
-       cartQuantities.clear();
-       cartPrices.clear();
+        cartItems.clear();
+        cartQuantities.clear();
+        cartPrices.clear();
 
-    cout << "\nYour cart has been cleared!" << endl;
-}
+        cout << "\nYour cart has been cleared!" << endl;
+    }
+
     // Checkout
-    void checkout() {
+void checkout() {
     if (cartItems.empty()) {
         cout << "\nYour cart is empty!" << endl;
         return;
@@ -260,22 +335,80 @@ void removeItem() {
     }
 
     cout << "\nGrand Total: Rs. " << grandTotal << endl;
-   char confirm;
-cout << "\nConfirm your order? (Y/N): ";
-cin >> confirm;
 
-if (confirm == 'Y' || confirm == 'y') {
-    cout << "\nOrder placed successfully!" << endl;
-    cout << "Thank you for ordering from CLOUD BITE!" << endl;
+    char confirm;
+    cout << "\nConfirm your order? (Y/N): ";
+    cin >> confirm;
 
-    cartItems.clear();
-    cartQuantities.clear();
-    cartPrices.clear();
+    if (confirm == 'Y' || confirm == 'y') {
+
+        saveOrder(grandTotal);
+
+        cout << "\nOrder placed successfully!" << endl;
+        cout << "Thank you for ordering from CLOUD BITE!" << endl;
+
+        cartItems.clear();
+        cartQuantities.clear();
+        cartPrices.clear();
+    }
+    else {
+        cout << "\nOrder cancelled. Your cart is saved." << endl;
+    }
 }
-else {
-    cout << "\nOrder cancelled. Your cart is saved." << endl;
+
+    void saveOrder(int total) {
+    ofstream file("orders.txt", ios::app);
+
+    if (file.is_open()) {
+        file << "Order ID: " << orderID << endl;
+        file << "Customer Name: " << name << endl;
+        file << "Customer Phone: " << phone << endl;
+
+        for (int i = 0; i < cartItems.size(); i++) {
+            file << cartItems[i] << " x "
+                 << cartQuantities[i] << endl;
+        }
+
+        file << "Total Bill: Rs. " << total << endl;
+        file << "--------------------------" << endl;
+
+        file.close();
+
+        cout << "\nOrder saved successfully!" << endl;
+        cout << "Your Order ID: " << orderID << endl;
+
+        orderID++;
+    }
+    else {
+        cout << "\nUnable to save order!" << endl;
+    }
 }
+    
+void viewOrderHistory() {
+    ifstream file("orders.txt");
+
+    if (!file.is_open()) {
+        cout << "\nNo order history found!" << endl;
+        return;
+    }
+
+    string line;
+    bool found = false;
+
+    cout << "\n===== ORDER HISTORY =====" << endl;
+
+    while (getline(file, line)) {
+        cout << line << endl;
+        found = true;
+    }
+
+    file.close();
+
+    if (!found) {
+        cout << "No previous orders!" << endl;
+    }
 }
+
     // Display Customer
     void displayCustomer() {
         cout << "\n===== CUSTOMER DETAILS =====" << endl;
@@ -299,8 +432,9 @@ int main() {
         cout << "5. Remove Item from Cart" << endl;
         cout << "6. Clear Cart" << endl;
         cout << "7. Checkout" << endl;
+        cout << "8. View Order History" << endl;
 
-        cout << "Enter Choice: ";
+        cout << "\nEnter Choice: ";
         cin >> choice;
         cin.ignore();
 
@@ -318,14 +452,17 @@ int main() {
             c1.viewCart();
         }
         else if (choice == 5) {
-        c1.removeItem();
-}
+            c1.removeItem();
+        }
         else if (choice == 6) {
-        c1.clearCart();
-}
+            c1.clearCart();
+        }
         else if (choice == 7) {
-        c1.checkout();
-}
+            c1.checkout();
+        }
+        else if (choice == 8) {
+        c1.viewOrderHistory();
+        }
         else {
             cout << "Invalid Choice!" << endl;
         }
