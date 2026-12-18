@@ -20,7 +20,6 @@
 <body>
 
     <!-- HEADER -->
-
     <header>
         <div class="logo">CLOUD BITE.</div>
 
@@ -28,6 +27,7 @@
             <a href="index.html">Home</a>
             <a href="#menu">Menu</a>
             <a href="#plans">Meal Plans</a>
+            <a href="#my-meal-plan">My Meal Plan</a>
             <a href="#orders">My Orders</a>
             <a href="#profile">My Profile</a>
             <a href="#about">About Us</a>
@@ -37,13 +37,9 @@
         </nav>
     </header>
 
-
     <!-- HERO SECTION -->
-
     <section class="hero">
-
         <div class="hero-content">
-
             <h1>
                 Fresh Food,<br>
                 <span>Delivered Your Way.</span>
@@ -56,7 +52,6 @@
             </p>
 
             <a href="#menu" class="btn">Explore Our Menu</a>
-
         </div>
 
         <img
@@ -64,14 +59,10 @@
             alt="Delicious freshly prepared food"
             class="hero-image"
         >
-
     </section>
 
-
     <!-- FOOD CATEGORIES -->
-
     <section class="categories" id="menu">
-
         <div class="section-heading">
             <p>EXPLORE OUR MENU</p>
             <h2>What Are You Craving Today?</h2>
@@ -79,7 +70,6 @@
         </div>
 
         <div class="category-container">
-
             <div class="category-card">
                 <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Burger">
                 <h3>Burgers</h3>
@@ -103,16 +93,11 @@
                 <h3>Rice Bowls</h3>
                 <p>Fresh and satisfying</p>
             </div>
-
         </div>
-
     </section>
 
-
     <!-- POPULAR DISHES -->
-
     <section class="popular" id="popular">
-
         <div class="section-heading">
             <p>CUSTOMER FAVOURITES</p>
             <h2>Our Popular Dishes</h2>
@@ -120,83 +105,58 @@
         </div>
 
         <div class="food-container">
-
             <div class="food-card">
-
                 <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500" alt="Zinger Burger">
-
                 <div class="food-info">
                     <h3>Zinger Burger</h3>
                     <p>Crispy chicken with fresh ingredients.</p>
-
                     <div class="food-bottom">
                         <strong>Rs. 450</strong>
                         <button onclick="addToCart('Zinger Burger', 450)">Add to Cart</button>
                     </div>
                 </div>
-
             </div>
 
-
             <div class="food-card">
-
                 <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500" alt="Chicken Pizza">
-
                 <div class="food-info">
                     <h3>Chicken Tikka Pizza</h3>
                     <p>Freshly baked with delicious toppings.</p>
-
                     <div class="food-bottom">
                         <strong>Rs. 900</strong>
                         <button onclick="addToCart('Chicken Tikka Pizza', 900)">Add to Cart</button>
                     </div>
                 </div>
-
             </div>
 
-
             <div class="food-card">
-
                 <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=500" alt="Chicken Biryani">
-
                 <div class="food-info">
                     <h3>Chicken Biryani</h3>
                     <p>Traditional spices and authentic taste.</p>
-
                     <div class="food-bottom">
                         <strong>Rs. 350</strong>
                         <button onclick="addToCart('Chicken Biryani', 350)">Add to Cart</button>
                     </div>
                 </div>
-
             </div>
 
-
             <div class="food-card">
-
                 <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=500" alt="Rice Bowl">
-
                 <div class="food-info">
                     <h3>Chicken Rice Bowl</h3>
                     <p>A satisfying and freshly prepared meal.</p>
-
                     <div class="food-bottom">
                         <strong>Rs. 400</strong>
                         <button onclick="addToCart('Chicken Rice Bowl', 400)">Add to Cart</button>
                     </div>
                 </div>
-
             </div>
-
         </div>
-
     </section>
 
-
     <!-- MEAL PLANS -->
-
     <section class="meal-plans" id="plans">
-
         <div class="section-heading">
             <p>HEALTHY & DELICIOUS</p>
             <h2>Our Meal Plans</h2>
@@ -204,17 +164,9 @@
         </div>
 
         <div class="plans-container">
-
-            <!-- WEEKLY PLAN -->
-
             <div class="plan-card">
-
                 <h3>Weekly Plan</h3>
-
-                <p class="plan-price">
-                    Rs. 3,500 <span>/ week</span>
-                </p>
-
+                <p class="plan-price">Rs. 3,500 <span>/ week</span></p>
                 <ul>
                     <li>5 Days of Fresh Meals</li>
                     <li>Daily Lunch & Dinner</li>
@@ -222,28 +174,16 @@
                     <li>Home Delivery</li>
                 </ul>
 
-                <button
-                    type="button"
-                    class="plan-btn"
+                <button type="button" class="plan-btn"
                     onclick="selectPlan('Weekly Plan', 3500)">
                     Choose Plan
                 </button>
-
             </div>
 
-
-            <!-- MONTHLY PLAN -->
-
             <div class="plan-card featured">
-
                 <span class="popular-label">POPULAR</span>
-
                 <h3>Monthly Plan</h3>
-
-                <p class="plan-price">
-                    Rs. 12,000 <span>/ month</span>
-                </p>
-
+                <p class="plan-price">Rs. 12,000 <span>/ month</span></p>
                 <ul>
                     <li>20 Days of Fresh Meals</li>
                     <li>Daily Lunch & Dinner</li>
@@ -251,57 +191,51 @@
                     <li>Home Delivery</li>
                 </ul>
 
-                <button
-                    type="button"
-                    class="plan-btn"
+                <button type="button" class="plan-btn"
                     onclick="selectPlan('Monthly Plan', 12000)">
                     Choose Plan
                 </button>
-
             </div>
-
         </div>
-
     </section>
 
+    <!-- MY MEAL PLAN -->
+    <section id="my-meal-plan" class="my-meal-plan">
+        <div class="section-heading">
+            <p>YOUR SUBSCRIPTION</p>
+            <h2>My Meal Plan</h2>
+            <span>View your selected meal plan.</span>
+        </div>
+
+        <div id="mealPlanDetails" class="meal-plan-details">
+            <p>You have not selected any meal plan yet.</p>
+        </div>
+    </section>
 
     <!-- ABOUT US -->
-
     <section class="about" id="about">
-
         <div class="about-image">
-
             <img
                 src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=700"
                 alt="Fresh food preparation"
             >
-
         </div>
 
         <div class="about-content">
-
             <p class="about-tag">ABOUT CLOUD BITE</p>
-
             <h2>Good Food, Made With Love.</h2>
-
             <p>
                 At CLOUD BITE, we believe that every meal should be
                 fresh, delicious and satisfying. We prepare your
                 favourite meals with quality ingredients and deliver
                 them right to your doorstep.
             </p>
-
             <a href="#menu" class="btn">Explore Our Food</a>
-
         </div>
-
     </section>
 
-
     <!-- CONTACT -->
-
     <section class="contact" id="contact">
-
         <div class="section-heading">
             <p>GET IN TOUCH</p>
             <h2>Contact CLOUD BITE</h2>
@@ -309,37 +243,45 @@
         </div>
 
         <div class="contact-container">
-
             <div class="contact-info">
-
                 <h3>Let's Connect!</h3>
-
                 <p><strong>Email:</strong> support@cloudbite.com</p>
                 <p><strong>Phone:</strong> +92 300 1234567</p>
                 <p><strong>Location:</strong> Karachi, Pakistan</p>
-
             </div>
 
+            <form class="contact-form" id="contactForm">
+                <input
+                    type="text"
+                    id="contactName"
+                    placeholder="Your Name"
+                    required
+                    minlength="3"
+                >
 
-            <form class="contact-form">
+                <input
+                    type="email"
+                    id="contactEmail"
+                    placeholder="Your Email"
+                    required
+                >
 
-                <input type="text" placeholder="Your Name" required>
-                <input type="email" placeholder="Your Email" required>
-                <textarea placeholder="Your Message" rows="5" required></textarea>
+                <textarea
+                    id="contactMessage"
+                    placeholder="Your Message"
+                    rows="5"
+                    required
+                    minlength="10"
+                ></textarea>
 
                 <button type="submit">Send Message</button>
-
+                <p id="contactError"></p>
             </form>
-
         </div>
-
     </section>
 
-
     <!-- SHOPPING CART -->
-
     <section class="cart-section" id="cart">
-
         <div class="section-heading">
             <p>YOUR SELECTION</p>
             <h2>My Shopping Cart</h2>
@@ -347,7 +289,6 @@
         </div>
 
         <div class="cart-container">
-
             <div class="cart-item">
                 <h3>Your Cart is Empty</h3>
                 <p>Add delicious food from our menu to get started.</p>
@@ -362,16 +303,11 @@
                 <h3>Total: Rs. 0</h3>
                 <button type="button">Proceed to Checkout</button>
             </div>
-
         </div>
-
     </section>
 
-
     <!-- MY ORDERS -->
-
     <section class="orders-section" id="orders">
-
         <div class="section-heading">
             <p>YOUR ORDER ACTIVITY</p>
             <h2>My Orders</h2>
@@ -379,22 +315,16 @@
         </div>
 
         <div class="orders-container">
-
             <div class="order-empty">
                 <h3>No Orders Yet!</h3>
                 <p>Your placed orders will appear here.</p>
                 <a href="#menu" class="btn">Order Now</a>
             </div>
-
         </div>
-
     </section>
 
-
     <!-- CUSTOMER PROFILE -->
-
     <section id="profile" class="profile-section">
-
         <div class="section-heading">
             <p>YOUR ACCOUNT</p>
             <h2>My Profile</h2>
@@ -402,74 +332,48 @@
         </div>
 
         <div class="profile-container">
-
             <form id="profileForm">
-
                 <label for="profileName">Full Name</label>
-                <input
-                    type="text"
-                    id="profileName"
-                    placeholder="Enter your name"
-                    required
-                >
+                <input type="text" id="profileName"
+                    placeholder="Enter your name" required>
 
                 <label for="profilePhone">Phone Number</label>
-                <input
-                    type="tel"
-                    id="profilePhone"
-                    placeholder="Enter phone number"
-                    required
-                >
+                <input type="tel" id="profilePhone"
+                    placeholder="Enter phone number" required>
 
                 <label for="profileAddress">Delivery Address</label>
-                <textarea
-                    id="profileAddress"
+                <textarea id="profileAddress"
                     placeholder="Enter your address"
-                    rows="4"
-                    required
-                ></textarea>
+                    rows="4" required></textarea>
 
                 <button type="submit">Update Profile</button>
-
             </form>
-
         </div>
-
     </section>
 
-
     <!-- FOOTER -->
-
     <footer class="footer">
-
         <div class="footer-content">
-
             <div>
                 <h2>CLOUD BITE.</h2>
                 <p>Fresh Food, Delivered Your Way.</p>
             </div>
 
             <div class="footer-links">
-
                 <a href="index.html">Home</a>
                 <a href="#menu">Menu</a>
                 <a href="#plans">Meal Plans</a>
                 <a href="#about">About Us</a>
                 <a href="#contact">Contact</a>
-
             </div>
-
         </div>
 
         <div class="footer-bottom">
             <p>© 2026 CLOUD BITE. All Rights Reserved.</p>
         </div>
-
     </footer>
 
-
     <!-- JAVASCRIPT -->
-
     <script src="js/script.js"></script>
 
 </body>

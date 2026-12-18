@@ -212,21 +212,13 @@ function displayOrders() {
 
         ordersHTML += `
             <div class="cart-product">
-
                 <h3>Order #${order.orderID}</h3>
-
                 <p>Date: ${order.date}</p>
-
                 <h4>Ordered Items:</h4>
-
                 ${itemsHTML}
-
                 <h3>Total: Rs. ${order.total}</h3>
-
                 <p>Payment: ${order.payment}</p>
-
                 <p>Status: ${order.status}</p>
-
             </div>
             <hr>
         `;
@@ -236,19 +228,11 @@ function displayOrders() {
 }
 
 
-// LOAD SAVED CART AND ORDERS
-document.addEventListener("DOMContentLoaded", function() {
-
-    updateCart();
-    displayOrders();
-
-});
-
 /* ============================= */
 /* CUSTOMER PROFILE FUNCTIONALITY */
 /* ============================= */
 
-// Load saved profile
+// LOAD SAVED PROFILE
 function loadProfile() {
 
     const savedProfile = JSON.parse(
@@ -269,7 +253,7 @@ function loadProfile() {
 }
 
 
-// Update customer profile
+// UPDATE CUSTOMER PROFILE
 const profileForm = document.getElementById("profileForm");
 
 if (profileForm) {
@@ -281,9 +265,9 @@ if (profileForm) {
         event.preventDefault();
 
         const profile = {
-            name: document.getElementById("profileName").value,
-            phone: document.getElementById("profilePhone").value,
-            address: document.getElementById("profileAddress").value
+            name: document.getElementById("profileName").value.trim(),
+            phone: document.getElementById("profilePhone").value.trim(),
+            address: document.getElementById("profileAddress").value.trim()
         };
 
         localStorage.setItem(
@@ -294,8 +278,8 @@ if (profileForm) {
         alert("Your profile has been updated successfully!");
 
     });
-
 }
+
 
 /* ============================= */
 /* MEAL PLAN SELECTION */
@@ -314,8 +298,104 @@ function selectPlan(planName, planPrice) {
         JSON.stringify(selectedPlan)
     );
 
+    displayMealPlan();
+
     alert(
         planName + " selected successfully!\nPrice: Rs. " + planPrice
     );
 
 }
+
+
+/* ============================= */
+/* DISPLAY MY MEAL PLAN */
+/* ============================= */
+
+function displayMealPlan() {
+
+    const planDetails = document.getElementById("mealPlanDetails");
+
+    if (!planDetails) return;
+
+    const savedPlan = JSON.parse(
+        localStorage.getItem("cloudBiteMealPlan")
+    );
+
+    if (!savedPlan) {
+
+        planDetails.innerHTML = `
+            <p>You have not selected any meal plan yet.</p>
+        `;
+
+        return;
+    }
+
+    planDetails.innerHTML = `
+        <h3>${savedPlan.name}</h3>
+        <p>Plan Price: Rs. ${savedPlan.price}</p>
+        <p>Selection Date: ${savedPlan.date}</p>
+        <p>Status: Selected</p>
+    `;
+}
+
+
+/* ============================= */
+/* CONTACT FORM VALIDATION */
+/* ============================= */
+
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+
+    contactForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim();
+        const message = document.getElementById("contactMessage").value.trim();
+
+        const error = document.getElementById("contactError");
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        error.style.color = "#c0392b";
+
+        if (name.length < 3) {
+            error.textContent = "Name must contain at least 3 characters.";
+            return;
+        }
+
+        if (!emailPattern.test(email)) {
+            error.textContent = "Please enter a valid email address.";
+            return;
+        }
+
+        if (message.length < 10) {
+            error.textContent = "Message must contain at least 10 characters.";
+            return;
+        }
+
+        error.style.color = "green";
+
+        error.textContent = "Your message has been submitted successfully!";
+
+        contactForm.reset();
+
+    });
+}
+
+
+/* ============================= */
+/* LOAD SAVED DATA */
+/* ============================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    updateCart();
+
+    displayOrders();
+
+    displayMealPlan();
+
+});
