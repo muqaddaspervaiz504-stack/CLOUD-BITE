@@ -39,6 +39,7 @@ function updateCart() {
     if (!cartContainer || !subtotalElement) return;
 
     let subtotal = 0;
+    let delivery = cart.length > 0 ? 150 : 0;
     let cartHTML = "";
 
     if (cart.length === 0) {
@@ -72,14 +73,16 @@ function updateCart() {
         });
     }
 
+    let total = subtotal + delivery;
+
     cartContainer.innerHTML = cartHTML;
 
     subtotalElement.innerHTML = `
         <h3>Order Summary</h3>
         <p>Subtotal: Rs. ${subtotal}</p>
-        <p>Delivery: Rs. 0</p>
+        <p>Delivery Charges: Rs. ${delivery}</p>
         <hr>
-        <h3>Total: Rs. ${subtotal}</h3>
+        <h3>Total: Rs. ${total}</h3>
 
         <button type="button" onclick="checkoutCart()">
             Proceed to Checkout
@@ -141,17 +144,38 @@ function checkoutCart() {
         return;
     }
 
-    let total = 0;
+    let subtotal = 0;
 
     cart.forEach(item => {
-        total += item.price * item.quantity;
+        subtotal += item.price * item.quantity;
     });
 
-    let orders = JSON.parse(localStorage.getItem("cloudBiteOrders")) || [];
+    let delivery = 150;
+    let total = subtotal + delivery;
+
+    let confirmation = confirm(
+        "===== CLOUD BITE CHECKOUT =====\n\n" +
+        "Subtotal: Rs. " + subtotal + "\n" +
+        "Delivery Charges: Rs. " + delivery + "\n" +
+        "Total Amount: Rs. " + total + "\n\n" +
+        "Payment Method: Cash on Delivery\n\n" +
+        "Do you want to confirm your order?"
+    );
+
+    if (!confirmation) {
+        alert("Checkout cancelled. Your cart is محفوظ.");
+        return;
+    }
+
+    let orders = JSON.parse(
+        localStorage.getItem("cloudBiteOrders")
+    ) || [];
 
     let newOrder = {
         orderID: Date.now(),
         items: [...cart],
+        subtotal: subtotal,
+        delivery: delivery,
         total: total,
         date: new Date().toLocaleString(),
         status: "Order Placed",
@@ -160,11 +184,14 @@ function checkoutCart() {
 
     orders.push(newOrder);
 
-    localStorage.setItem("cloudBiteOrders", JSON.stringify(orders));
+    localStorage.setItem(
+        "cloudBiteOrders",
+        JSON.stringify(orders)
+    );
 
     cart = [];
-    updateCart();
 
+    updateCart();
     displayOrders();
 
     alert("Your order has been placed successfully!");
@@ -182,7 +209,9 @@ function displayOrders() {
 
     if (!ordersContainer) return;
 
-    let orders = JSON.parse(localStorage.getItem("cloudBiteOrders")) || [];
+    let orders = JSON.parse(
+        localStorage.getItem("cloudBiteOrders")
+    ) || [];
 
     if (orders.length === 0) {
 
@@ -204,6 +233,7 @@ function displayOrders() {
         let itemsHTML = "";
 
         order.items.forEach(item => {
+
             itemsHTML += `
                 <p>${item.name} × ${item.quantity}
                 — Rs. ${item.price * item.quantity}</p>
@@ -212,13 +242,25 @@ function displayOrders() {
 
         ordersHTML += `
             <div class="cart-product">
+
                 <h3>Order #${order.orderID}</h3>
+
                 <p>Date: ${order.date}</p>
+
                 <h4>Ordered Items:</h4>
+
                 ${itemsHTML}
+
+                <p>Subtotal: Rs. ${order.subtotal ?? order.total}</p>
+
+                <p>Delivery Charges: Rs. ${order.delivery ?? 0}</p>
+
                 <h3>Total: Rs. ${order.total}</h3>
+
                 <p>Payment: ${order.payment}</p>
+
                 <p>Status: ${order.status}</p>
+
             </div>
             <hr>
         `;
