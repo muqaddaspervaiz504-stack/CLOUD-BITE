@@ -2,6 +2,7 @@
 #include <iostream>
 #include <string>
 #include <fstream>
+#include <vector>
 using namespace std;
 
 class Customer {
@@ -11,10 +12,9 @@ private:
     string address;
     string password;
 
-    // Cart Data
-    string cartItem;
-    int cartQuantity = 0;
-    int cartTotal = 0;
+    vector<string> cartItems;
+    vector<int> cartQuantities;
+    vector<int> cartPrices;
 
 public:
 
@@ -153,10 +153,10 @@ public:
             int total = price * quantity;
 
             // Save item in Cart
-            cartItem = burgerName;
-            cartQuantity = quantity;
-            cartTotal = total;
-
+            cartItems.push_back(burgerName);
+            cartQuantities.push_back(quantity);
+            cartPrices.push_back(price);
+            
             cout << "\n===== ORDER DETAILS =====" << endl;
             cout << "Burger: " << burgerName << endl;
             cout << "Price: Rs. " << price << endl;
@@ -177,20 +177,105 @@ public:
         }
     }
 
-    // View Cart
+   // View Cart
     void viewCart() {
-        cout << "\n===== YOUR CART =====" << endl;
+         cout << "\n===== YOUR CART =====" << endl;
 
-        if (cartQuantity == 0) {
-            cout << "Your cart is empty!" << endl;
+        if (cartItems.empty()) {
+          cout << "Your cart is empty!" << endl;
+    }
+    else {
+        int grandTotal = 0;
+
+        for (int i = 0; i < cartItems.size(); i++) {
+            int itemTotal = cartPrices[i] * cartQuantities[i];
+
+            cout << "\nItem: " << cartItems[i] << endl;
+            cout << "Price: Rs. " << cartPrices[i] << endl;
+            cout << "Quantity: " << cartQuantities[i] << endl;
+            cout << "Total: Rs. " << itemTotal << endl;
+
+            grandTotal += itemTotal;
         }
-        else {
-            cout << "Item: " << cartItem << endl;
-            cout << "Quantity: " << cartQuantity << endl;
-            cout << "Total Bill: Rs. " << cartTotal << endl;
-        }
+
+        cout << "\n----------------------" << endl;
+        cout << "Grand Total: Rs. " << grandTotal << endl;
+    }
+}
+// Remove Item from Cart
+void removeItem() {
+    if (cartItems.empty()) {
+        cout << "\nYour cart is empty!" << endl;
+        return;
     }
 
+    cout << "\n===== REMOVE ITEM =====" << endl;
+
+    for (int i = 0; i < cartItems.size(); i++) {
+        cout << i + 1 << ". " << cartItems[i] << endl;
+    }
+
+    int choice;
+    cout << "\nEnter item number to remove: ";
+    cin >> choice;
+
+    if (choice < 1 || choice > cartItems.size()) {
+        cout << "Invalid item number!" << endl;
+        return;
+    }
+
+    cartItems.erase(cartItems.begin() + choice - 1);
+    cartQuantities.erase(cartQuantities.begin() + choice - 1);
+    cartPrices.erase(cartPrices.begin() + choice - 1);
+
+    cout << "Item removed successfully!" << endl;
+}
+    // Clear Entire Cart
+    void clearCart() {
+       cartItems.clear();
+       cartQuantities.clear();
+       cartPrices.clear();
+
+    cout << "\nYour cart has been cleared!" << endl;
+}
+    // Checkout
+    void checkout() {
+    if (cartItems.empty()) {
+        cout << "\nYour cart is empty!" << endl;
+        return;
+    }
+
+    int grandTotal = 0;
+
+    cout << "\n===== CHECKOUT =====" << endl;
+
+    for (int i = 0; i < cartItems.size(); i++) {
+        int itemTotal = cartPrices[i] * cartQuantities[i];
+
+        cout << cartItems[i] << " x "
+             << cartQuantities[i]
+             << " = Rs. " << itemTotal << endl;
+
+        grandTotal += itemTotal;
+    }
+
+    cout << "\nGrand Total: Rs. " << grandTotal << endl;
+   char confirm;
+cout << "\nConfirm your order? (Y/N): ";
+cin >> confirm;
+
+if (confirm == 'Y' || confirm == 'y') {
+    cout << "\nOrder placed successfully!" << endl;
+    cout << "Thank you for ordering from CLOUD BITE!" << endl;
+
+    cartItems.clear();
+    cartQuantities.clear();
+    cartPrices.clear();
+}
+else {
+    cout << "\nOrder cancelled. Your cart is saved." << endl;
+}
+}
     // Display Customer
     void displayCustomer() {
         cout << "\n===== CUSTOMER DETAILS =====" << endl;
@@ -211,6 +296,9 @@ int main() {
         cout << "2. Login" << endl;
         cout << "3. Exit" << endl;
         cout << "4. View Cart" << endl;
+        cout << "5. Remove Item from Cart" << endl;
+        cout << "6. Clear Cart" << endl;
+        cout << "7. Checkout" << endl;
 
         cout << "Enter Choice: ";
         cin >> choice;
@@ -229,6 +317,15 @@ int main() {
         else if (choice == 4) {
             c1.viewCart();
         }
+        else if (choice == 5) {
+        c1.removeItem();
+}
+        else if (choice == 6) {
+        c1.clearCart();
+}
+        else if (choice == 7) {
+        c1.checkout();
+}
         else {
             cout << "Invalid Choice!" << endl;
         }
